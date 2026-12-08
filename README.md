@@ -36,6 +36,7 @@ diagrames/
   02_activitat/          Diagrames d'activitat (Pregunta 6)
   03_sequencia/          Diagrames de seqüència (Pregunta 7)
   04_classes/            Diagrames de classes del model del domini (Preguntes 8 i 9)
+wireframes/              Wireframes de la Pregunta 10 (draw.io): mapa de navegació + 7 pantalles en PNG i el fitxer editable .drawio
 actes/                   Actes de reunions: decisions i modificacions
 ```
 
@@ -48,7 +49,7 @@ actes/                   Actes de reunions: decisions i modificacions
 | | | P6 Diagrames d'activitat | Fet |
 | | | P7 Diagrames de seqüència | Fet |
 | | | P8–P9 Models del domini (diagrames de classes) | Fet |
-| Sprint 2 | 18/12/2026 | P10 Wireframes (opcional) | En curs |
+| Sprint 2 | 18/12/2026 | P10 Wireframes (opcional) | Fet (pendent de revisió) |
 | | | P11 Prototip de codi (opcional) | Pendent |
 | | | Memòria final i demostració | Pendent |
 
