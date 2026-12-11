@@ -498,7 +498,7 @@ WEB_HTML = """<!DOCTYPE html>
       }
       const raw = await r.json();
       const llista = Array.isArray(raw) ? raw : (raw.alertes || []);
-      const pendents = llista.filter(a => a.estat === "PENDENT").length;
+      const pendents = llista.filter(a => a.estat !== "CONFIRMADA").length;
       document.getElementById("kpi-alertes").textContent = String(pendents);
 
       if (!llista.length) {
@@ -507,6 +507,9 @@ WEB_HTML = """<!DOCTYPE html>
       }
       cont.innerHTML = llista.map(a => {
         const idAl = a.id_alerta ?? a.id;
+        const constant = a.mesura?.constant_nom || a.constant_nom || "—";
+        const valors = a.mesura?.valors ? `${a.mesura.valors.join(", ")} ${a.mesura.unitats || ""}` : "";
+        const badgeEstat = a.estat === "CONFIRMADA" ? "ok" : (a.estat === "ESCALADA" ? "crit" : "warn");
         let detalls = [];
         if (a.missatge_descriptiu) detalls.push(a.missatge_descriptiu);
         if (a.clau_acces_temporal) detalls.push(`Clau temporal 24 h: ${a.clau_acces_temporal}`);
@@ -516,11 +519,11 @@ WEB_HTML = """<!DOCTYPE html>
           <div class="item">
             <div>
               <strong>#${idAl} · ${a.tipus}</strong> ${badgeRisc(a.nivell_risc)}
-              <span class="badge ${a.estat === "PENDENT" ? "warn" : "ok"}">${a.estat}</span>
-              <small>Constant: ${a.constant_nom || "—"} · Telèfon: ${a.telefon_contacte || "—"} · Data: ${a.data_generacio || ""}</small>
+              <span class="badge ${badgeEstat}">${a.estat}</span>
+              <small>Constant: ${constant}${valors ? ` (${valors})` : ""} · Telèfon: ${a.telefon_contacte || "—"} · Data: ${a.data_generacio || ""}</small>
               ${detalls.map(d => `<small>${d}</small>`).join("")}
             </div>
-            ${a.estat === "PENDENT"
+            ${a.estat !== "CONFIRMADA"
               ? `<button class="ok-btn" type="button" onclick="confirmarAlerta(${idAl})">Ja ho he vist · m'encarrego jo</button>`
               : ""}
           </div>
