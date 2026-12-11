@@ -7,15 +7,16 @@ validació del perfil). El codi és a `codi/`.
 ## 1. Arquitectura
 
 ```
-HTTP ─► Controller ─► Service ─► Repository (interfície) ─► SQLite
+Vista (web_ui.py / Swagger) ─► HTTP ─► Controller ─► Service ─► Repository (interfície) ─► SQLite
                           │
                           ├─► AlertaFactory
-                          └─► Notificador (interfície) ─► [observadors]
-              Model: classes del domini (P9), sense cap dependència de BD ni web
+                          └─► Notificador (interfície) ─► [observadors]             
+Model: classes del domini (P9), sense cap dependència de BD ni web
 ```
 
 | Capa | Responsabilitat | Pot dependre de |
 |---|---|---|
+| Vista | Interfície web d'usuari (`web_ui.py` a `/`) i documentació interactiva (`/docs`) | API HTTP |
 | Model | Regles del domini i restriccions d'integritat de la P9 | res |
 | Repository | Accés a dades (tot el SQL) | Model |
 | Service | Orquestra un cas d'ús | Model, interfícies |
@@ -38,7 +39,7 @@ Són classes abstractes (`ABC`). Els serveis només coneixen les interfícies (p
 
 | Patró | On | Per què |
 |---|---|---|
-| **MVC / capes** | `controllers/`, `services/`, `models/` | Separar HTTP, lògica i dades; es pot testejar cada capa per separat |
+| **MVC / capes** | `web_ui.py`, `controllers/`, `services/`, `models/` | Separar vista, HTTP, lògica i dades; es pot testejar cada capa per separat |
 | **Factory** | `AlertaFactory` | Decideix quines alertes es creen (metge, cuidador, 112) i amb quines dades segons el risc; reflecteix la generalització `{disjoint, complete}` de la P9 |
 | **Singleton** | `Config`, `Database` | Una sola configuració i una sola connexió compartides |
 | **Observer** | `Notificador` | El servei avisa tots els notificadors registrats sense saber com envien |
@@ -59,6 +60,7 @@ Són classes abstractes (`ABC`). Els serveis només coneixen les interfícies (p
 | Restriccions textuals de la P9 | Constructors de `Alerta*`, `Llindar`, `Mesura` i `CHECK` de `schema.sql` |
 | NF003 (desactivar funcionalitats) | `PATCH /llindars/{id}` amb `actiu=false` |
 | DataLegacy (P8) | `Mesura.data_legacy()` |
+| Consulta d'estat del perfil mèdic (UC-04) | `GET /usuaris/{id}/perfil` (`PerfilService.estat_perfil`) |
 
 ## 5. Decisions i simplificacions
 
@@ -72,4 +74,4 @@ Són classes abstractes (`ABC`). Els serveis només coneixen les interfícies (p
 - **Un sol cuidador per usuari** a l'hora d'avisar (el primer registrat).
 - **Sense autenticació.** Fora de l'abast del prototip; en producció caldria autenticar metges, cuidadors i
   dispositius, i verificar la clau d'accés temporal de 24 h.
-- **Vista.** No hi ha frontend: la interfície `/docs` de FastAPI i el simulador de wearable permeten fer la demo.
+- **Vista.** S'ha implementat una interfície web lleugera en mode usuari (`seniorlife/web_ui.py`, accessible a `/`) alineada amb els wireframes (P10) per consultar l'estat del perfil mèdic, simular mesures, gestionar llindars i confirmar o escalar alertes. A més, es manté la interfície tècnica `/docs` (Swagger UI) amb un botó de retorn directe al mode usuari, juntament amb el simulador de *wearable* per a la demo.
