@@ -44,6 +44,7 @@ Els avisos "enviats" (metge, cuidador, 112) apareixen al log de la Terminal 1.
 | GET | `/usuaris/{id}/alertes` | Historial d'alertes |
 | POST | `/alertes/{id}/confirmacio` | El destinatari confirma l'alerta |
 | POST | `/alertes/escalament` | Reenvia les alertes pendents que superen el temps d'espera |
+| GET | `/usuaris/{id}/perfil` | Consulta l'estat actual del perfil mèdic (`ACTIU` o `PENDENT_VALIDACIO`) |
 | GET / POST | `/usuaris/{id}/llindars` | Llistar / afegir llindars |
 | PATCH | `/llindars/{id}` | Activar / desactivar un llindar |
 | POST | `/usuaris/{id}/perfil/validacio` | El metge valida el perfil (passa a ACTIU) |
@@ -63,14 +64,13 @@ Usuaris del seed: `MSOLER01` (Maria, perfil actiu, dispositiu `SLW-20931`) i `JP
 * **`seniorlife/errors.py`**: Excepcions del domini (`ErrorDomini`, `NoTrobat`, `Conflicte`, `PerfilNoActiu`).
 * **`seniorlife/models/`**: Classes del domini (Pregunta 9): `Mesura`, `Llindar`, `Alerta` i subclasses (`AlertaServeisUrgencia`, `AlertaPersonalMedic`, `AlertaCuidador`) i `NivellRisc`.
 * **`seniorlife/factories/alerta_factory.py`**: Patró Factory (`AlertaFactory`) que genera les alertes corresponents segons el nivell de risc i els contactes de l'usuari.
-* **`seniorlife/notifications/base.py` i `fake.py**`: Contracte `Notificador` (patró Observer) i implementació simulada (`NotificadorFake`) que escriu els avisos al log.
-* **`seniorlife/repositories/interfaces.py` i `sqlite_repositories.py**`: Contractes dels repositoris i implementacions amb SQLite on es concentra tot l'accés a dades.
-* **`seniorlife/services/monitoratge_service.py`**: Lògica d'UC-03 (`MonitoratgeService`): valida el dispositiu i el perfil actiu, desa mesures, avalua llindars, genera i notifica alertes, confirma i escala alertes pendents.
-* **`seniorlife/services/perfil_service.py`**: Lògica d'UC-04 (`PerfilService`): llistar i afegir llindars, activar o desactivar llindars i validar el perfil mèdic (`ACTIU`).
-* **`seniorlife/controllers/monitoratge_controller.py`, `perfil_controller.py` i `serialitzadors.py**`: Rutes HTTP (MVC) i conversió d'entitats del domini a JSON.
-* **`sql/schema.sql` i `sql/seed.sql**`: Esquema relacional de la base de dades i dades inicials de prova (`MSOLER01`, `JPUIG02`, `SLW-20931`, Dr. Pascual Peña i Antonio Garcia).
+* **`seniorlife/notifications/base.py`** i **`fake.py`**: Contracte `Notificador` (patró Observer) i implementació simulada (`NotificadorFake`) que escriu els avisos al log.
+* **`seniorlife/repositories/interfaces.py`** i **`sqlite_repositories.py`**: Contractes dels repositoris i implementacions amb SQLite on es concentra tot l'accés a dades.
+* **`seniorlife/services/perfil_service.py`**: Lògica d'UC-04 (`PerfilService`): consultar l'estat del perfil, llistar i afegir llindars, activar o desactivar llindars i validar el perfil mèdic (`ACTIU`).
+* **`seniorlife/controllers/monitoratge_controller.py`**, **`perfil_controller.py`** i **`serialitzadors.py`**: Rutes HTTP (MVC) i conversió d'entitats del domini a JSON.
+* **`sql/schema.sql`** i **`sql/seed.sql`**: Esquema relacional de la base de dades i dades inicials de prova (`MSOLER01`, `JPUIG02`, `SLW-20931`, Dr. Pascual Peña i Antonio Garcia).
+* **`tests/conftest.py`**, **`tests/unit/`** i **`tests/integration/`**: Suite de proves unitàries i d'integració executades amb `pytest`.
 * **`simulator/wearable_sim.py`**: Simulador del *wearable* que envia mesures normals, d'alerta mitjana i d'emergència a `POST /mesures`.
-* **`tests/conftest.py`, `tests/unit/` i `tests/integration/**`: Suite de proves unitàries i d'integració executades amb `pytest`.
 
 ## Estructura
 
@@ -92,4 +92,4 @@ tests/integration/ Repositoris i API completa
 
 ```
 
-Contractes i patrons: vegeu `docs/P11_Contractes_i_Patrons.md`.
+Contractes i patrons vegeu: `../docs/P11_Contractes_i_Patrons.md`.
