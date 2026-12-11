@@ -4,7 +4,8 @@ from pathlib import Path
 from typing import Callable, Optional, Sequence
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from seniorlife.config import Config
 from seniorlife.controllers import monitoratge_controller, perfil_controller
@@ -19,6 +20,7 @@ from seniorlife.repositories.sqlite_repositories import (
 )
 from seniorlife.services.monitoratge_service import MonitoratgeService, rellotge_sistema
 from seniorlife.services.perfil_service import PerfilService
+from seniorlife.web_ui import WEB_HTML
 
 SQL_DIR = Path(__file__).resolve().parents[1] / "sql"
 
@@ -42,9 +44,47 @@ def crear_app(database: Optional[Database] = None,
     perfil = PerfilService(perfils, llindars)
 
     app = FastAPI(title="SeniorLife · GLAD Systems",
-                  description="Prototip del mòdul de monitoratge i alarmes (P11).")
+                  description="Prototip del mòdul de monitoratge i alarmes (P11).",
+                  docs_url=None)
     app.include_router(monitoratge_controller.crear_router(monitoratge))
     app.include_router(perfil_controller.crear_router(perfil))
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    async def index() -> HTMLResponse:
+        return HTMLResponse(content=WEB_HTML)
+
+    @app.get("/docs", response_class=HTMLResponse, include_in_schema=False)
+    async def custom_docs() -> HTMLResponse:
+        base_html = get_swagger_ui_html(
+            openapi_url=app.openapi_url,
+            title=f"{app.title} · API Docs",
+        ).body.decode("utf-8")
+
+        boto_tornar = """
+        <style>
+          #tornar-mode-usuari {
+            position: fixed;
+            top: 12px;
+            right: 18px;
+            z-index: 9999;
+            background: #155eef;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+          }
+          #tornar-mode-usuari:hover {
+            background: #004eeb;
+          }
+        </style>
+        <a id="tornar-mode-usuari" href="/">← Tornar al mode usuari</a>
+        """
+        html_modificat = base_html.replace("<body>", f"<body>{boto_tornar}", 1)
+        return HTMLResponse(content=html_modificat)
 
     # Errors del domini -> codis HTTP
     @app.exception_handler(NoTrobat)

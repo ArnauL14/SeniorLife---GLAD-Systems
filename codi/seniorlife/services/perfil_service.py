@@ -18,6 +18,10 @@ class PerfilService:
             raise NoTrobat(f"L'usuari {id_usuari} no té perfil mèdic")
         return estat
 
+    def estat_perfil(self, id_usuari: str) -> str:
+        """Retorna l'estat actual del perfil mèdic ('PENDENT_VALIDACIO' o 'ACTIU')."""
+        return self._exigir_perfil(id_usuari)
+
     def afegir_llindar(self, id_usuari: str, nom: str, constant_nom: str, nivell_minim: float,
                        nivell_maxim: float, unitats: str, nivell_risc: str) -> Llindar:
         self._exigir_perfil(id_usuari)

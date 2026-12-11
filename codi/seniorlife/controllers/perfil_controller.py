@@ -22,6 +22,10 @@ class ActiuIn(BaseModel):
 def crear_router(servei: PerfilService) -> APIRouter:
     router = APIRouter(tags=["Perfil mèdic i llindars (UC-04)"])
 
+    @router.get("/usuaris/{id_usuari}/perfil")
+    async def obtenir_perfil(id_usuari: str):
+        return {"id_usuari": id_usuari, "estat": servei.estat_perfil(id_usuari)}
+
     @router.get("/usuaris/{id_usuari}/llindars")
     async def llistar_llindars(id_usuari: str):
         return [llindar_a_dict(ll) for ll in servei.llindars_de(id_usuari)]
