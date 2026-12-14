@@ -41,6 +41,17 @@ diagrames/
 wireframes/              Wireframes de la Pregunta 10 (draw.io): mapa de navegació + 7 pantalles en imatge (PNG/JPG) i el fitxer editable .drawio
 actes/                   Actes de reunions: decisions i modificacions
 ```
+## Com executar l'aplicació
+
+Per executar l'aplicació, introdueix les ordres següents a la terminal:
+
+```bash
+cd codi
+python -m pip install -r requirements.txt
+python -m uvicorn seniorlife.main:app --reload
+```
+
+Un cop en marxa, pots obrir http://127.0.0.1:8000/ al navegador (més informació a `codi/README.md`).
 
 ## Entregues i estat
 
