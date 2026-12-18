@@ -63,8 +63,8 @@ Un cop en marxa, pots obrir http://127.0.0.1:8000/ al navegador (més informaci�
 | | | P7 Diagrames de seqüència | Fet |
 | | | P8–P9 Models del domini (diagrames de classes) | Fet |
 | Sprint 2 | 18/12/2026 | P10 Wireframes (opcional) | Fet |
-| | | P11 Prototip de codi (opcional) | Fet (pendent de revisió) |
-| | | Memòria final i demostració | Pendent |
+| | | P11 Prototip de codi (opcional) | Fet |
+| | | Memòria final i demostració | Fet |
 
 ## Casos d'ús desenvolupats
 
